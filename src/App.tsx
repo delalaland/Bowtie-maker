@@ -1239,11 +1239,11 @@ const exportExcel = () => {
         </button>
 
         <div className="sidebar-bottom">
-          <div className="avatar">HS</div>
-          <div>
-            <strong>HSE Workspace</strong>
-            <span>Local workspace</span>
-          </div>
+          <img
+            src="/logo.svg"
+            alt="BowTie Studio Logo"
+            className="sidebar-logo"
+          />
         </div>
       </aside>
 
@@ -1815,7 +1815,6 @@ const exportExcel = () => {
               </aside>
 
             </div>
-
             <footer className="footer-note">
               BowTie Studio · Prototype 0.2 · Validate all risk assessments with a competent HSE professional.
             </footer>

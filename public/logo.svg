@@ -1,0 +1,15 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100">
+  <rect width="420" height="100" fill="#ffffff"/>
+  <g transform="translate(8 10)">
+    <path d="M4 12 L49 40 L4 68 Z" fill="#14B8A6"/>
+    <path d="M96 12 L51 40 L96 68 Z" fill="#14263D"/>
+    <rect x="39" y="25" width="22" height="30" rx="6" fill="#14263D"/>
+    <path d="M50 31 V42" stroke="#E05263" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="50" cy="48" r="2.5" fill="#E05263"/>
+  </g>
+  <path d="M125 14 V86" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="145" y="43" font-family="Arial,sans-serif" font-size="30" font-weight="800" fill="#14263D">BOWTIE</text>
+  <text x="145" y="72" font-family="Arial,sans-serif" font-size="27" font-weight="800" fill="#0D9488">STUDIO</text>
+  <text x="146" y="88" font-family="Arial,sans-serif" font-size="7" letter-spacing="1.1" fill="#64748B">RISK ASSESSMENT &amp; MANAGEMENT</text>
+</svg>

@@ -395,3 +395,21 @@ border-radius: 0 0 10px 10px;}.diagram-guides{position:absolute;z-index:5;top:13
   transform: scale(1.04);
   z-index: 2;
 }
+
+.sidebar-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sidebar-logo {
+  width: 190px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  margin: 0 auto;
+}

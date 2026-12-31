@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { toPng, toJpeg } from 'html-to-image'
+import * as XLSX from 'xlsx'
 import {
   addEdge,
   Background,
@@ -1055,12 +1057,160 @@ const addElement = (elementType: BowtieElementType) => {
 
     const url = URL.createObjectURL(blob)
     const anchor = document.createElement('a')
+
     anchor.href = url
-    anchor.download = `${projectName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`
+    anchor.download = `${projectName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')}.json`
+
     anchor.click()
     URL.revokeObjectURL(url)
   }
+  const exportDiagramPNG = async () => {
+  const diagram = document.querySelector(
+    '.react-flow__viewport',
+  ) as HTMLElement | null
 
+  if (!diagram) return
+
+  try {
+    const dataUrl = await toPng(diagram, {
+      backgroundColor: '#ffffff',
+      pixelRatio: 2,
+    })
+
+    const anchor = document.createElement('a')
+    anchor.href = dataUrl
+    anchor.download = `${projectName}-BowTie.png`
+    anchor.click()
+  } catch (error) {
+    console.error('PNG export failed:', error)
+    alert('Failed to export PNG.')
+  }
+}
+
+  const exportDiagramJPG = async () => {
+    const diagram = document.querySelector(
+      '.react-flow__viewport',
+    ) as HTMLElement | null
+
+    if (!diagram) return
+
+    try {
+      const dataUrl = await toJpeg(diagram, {
+        backgroundColor: '#ffffff',
+        quality: 0.95,
+        pixelRatio: 2,
+      })
+
+      const anchor = document.createElement('a')
+      anchor.href = dataUrl
+      anchor.download = `${projectName}-BowTie.jpg`
+      anchor.click()
+    } catch (error) {
+      console.error('JPG export failed:', error)
+      alert('Failed to export JPG.')
+    }
+  }
+const exportExcel = () => {
+  const workbook = XLSX.utils.book_new()
+
+  // Sheet 1: BowTie Elements
+  const elementData = nodes.map((node) => ({
+    ID: node.id,
+    Element: node.data.elementType,
+    Name: node.data.label,
+    Description: node.data.description ?? '',
+    PositionX: node.position.x,
+    PositionY: node.position.y,
+  }))
+
+  const elementSheet = XLSX.utils.json_to_sheet(elementData)
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    elementSheet,
+    'BowTie Elements',
+  )
+
+  // Sheet 2: Connections
+  const connectionData = edges.map((edge) => ({
+    ID: edge.id,
+    Source: edge.source,
+    Target: edge.target,
+    SourceHandle: edge.sourceHandle ?? '',
+    TargetHandle: edge.targetHandle ?? '',
+  }))
+
+  const connectionSheet = XLSX.utils.json_to_sheet(connectionData)
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    connectionSheet,
+    'Connections',
+  )
+
+  // Sheet 3: Risk Assessment
+  const riskData = nodes.map((node) => ({
+    Element: node.data.label,
+    InitialLikelihood: node.data.initialRisk?.likelihood ?? '',
+    InitialConsequence: node.data.initialRisk?.consequence ?? '',
+    InitialScore:
+      node.data.initialRisk
+        ? node.data.initialRisk.likelihood *
+          node.data.initialRisk.consequence
+        : '',
+    ResidualLikelihood: node.data.residualRisk?.likelihood ?? '',
+    ResidualConsequence: node.data.residualRisk?.consequence ?? '',
+    ResidualScore:
+      node.data.residualRisk
+        ? node.data.residualRisk.likelihood *
+          node.data.residualRisk.consequence
+        : '',
+  }))
+
+  const riskSheet = XLSX.utils.json_to_sheet(riskData)
+
+  XLSX.utils.book_append_sheet(
+    workbook,
+    riskSheet,
+    'Risk Assessment',
+  )
+
+  // Sheet 4: Escalation Factors
+  const escalationData = nodes.flatMap((node) =>
+    (node.data.escalationFactors ?? []).flatMap((factor) =>
+      factor.controls.length > 0
+        ? factor.controls.map((control) => ({
+            Barrier: node.data.label,
+            Factor: factor.label,
+            FactorDescription: factor.description ?? '',
+            Control: control.label,
+            ControlDescription: control.description ?? '',
+          }))
+        : [{
+            Barrier: node.data.label,
+            Factor: factor.label,
+            FactorDescription: factor.description ?? '',
+            Control: '',
+            ControlDescription: '',
+          }],
+    ),
+  )
+
+  const escalationSheet = XLSX.utils.json_to_sheet(escalationData)
+
+    XLSX.utils.book_append_sheet(
+      workbook,
+      escalationSheet,
+      'Escalation Factors',
+    )
+
+    XLSX.writeFile(
+      workbook,
+      `${projectName}-BowTie-Assessment.xlsx`,
+    )
+  }
   return (
     <main className="app-shell">
       <aside className="sidebar">
@@ -1191,23 +1341,49 @@ const addElement = (elementType: BowtieElementType) => {
           </section>
         ) : (
           <>
-            <header className="topbar">
+                        <header className="topbar">
               <div>
                 <div className="eyebrow">RISK MANAGEMENT / EDITOR</div>
                 <h1>BowTie workspace</h1>
               </div>
 
-              <div style={{ display: 'flex', gap: '10px' }}>
-                <button className="nav-item" onClick={() => setPage('projects')}>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <button
+                  className="nav-item"
+                  onClick={() => setPage('projects')}
+                >
                   <ArrowLeft size={15} /> My Projects
                 </button>
 
-                <button className="primary-button" onClick={exportProject}>
-                  <Download size={16} /> Export project
+                <button
+                  className="nav-item"
+                  onClick={exportProject}
+                >
+                  <Download size={16} /> Export JSON
+                </button>
+
+                <button
+                  className="nav-item"
+                  onClick={exportDiagramPNG}
+                >
+                  <Download size={16} /> Export PNG
+                </button>
+
+                <button
+                  className="nav-item"
+                  onClick={exportDiagramJPG}
+                >
+                  <Download size={16} /> Export JPG
+                </button>
+
+                <button
+                  className="primary-button"
+                  onClick={exportExcel}
+                >
+                  <Download size={16} /> Export Excel
                 </button>
               </div>
             </header>
-
             <section className="project-strip">
               <div>
                 <label htmlFor="project-name">PROJECT NAME</label>

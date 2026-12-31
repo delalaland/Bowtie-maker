@@ -1320,7 +1320,7 @@ const exportExcel = () => {
                     </button>
 
                     <button
-                      className="nav-item"
+                      className="primary-button"
                       onClick={() => renameProject(project)}
                       title="Rename project"
                     >
@@ -1341,49 +1341,50 @@ const exportExcel = () => {
           </section>
         ) : (
           <>
-                        <header className="topbar">
-              <div>
-                <div className="eyebrow">RISK MANAGEMENT / EDITOR</div>
-                <h1>BowTie workspace</h1>
-              </div>
+                      <header className="topbar">
+            <div>
+              <div className="eyebrow">RISK MANAGEMENT / EDITOR</div>
+              <h1>BowTie workspace</h1>
+            </div>
 
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                <button
-                  className="nav-item"
-                  onClick={() => setPage('projects')}
-                >
-                  <ArrowLeft size={15} /> My Projects
-                </button>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <button
+                className="primary-button"
+                onClick={() => setPage('projects')}
+              >
+                <ArrowLeft size={15} /> My Projects
+              </button>
 
-                <button
-                  className="nav-item"
-                  onClick={exportProject}
-                >
-                  <Download size={16} /> Export JSON
-                </button>
+              <button
+                className="primary-button"
+                onClick={exportProject}
+              >
+                <Download size={16} /> Export JSON
+              </button>
 
-                <button
-                  className="nav-item"
-                  onClick={exportDiagramPNG}
-                >
-                  <Download size={16} /> Export PNG
-                </button>
+              <button
+                className="primary-button"
+                onClick={exportDiagramPNG}
+              >
+                <Download size={16} /> Export PNG
+              </button>
 
-                <button
-                  className="nav-item"
-                  onClick={exportDiagramJPG}
-                >
-                  <Download size={16} /> Export JPG
-                </button>
+              <button
+                className="primary-button"
+                onClick={exportDiagramJPG}
+              >
+                <Download size={16} /> Export JPG
+              </button>
 
-                <button
-                  className="primary-button"
-                  onClick={exportExcel}
-                >
-                  <Download size={16} /> Export Excel
-                </button>
-              </div>
-            </header>
+              <button
+                className="primary-button"
+                onClick={exportExcel}
+              >
+                <Download size={16} /> Export Excel
+              </button>
+            </div>
+          </header>
+
             <section className="project-strip">
               <div>
                 <label htmlFor="project-name">PROJECT NAME</label>
